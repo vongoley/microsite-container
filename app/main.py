@@ -514,6 +514,7 @@ MARKDOWN_TEMPLATE = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-light.min.css">
@@ -707,6 +708,11 @@ templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 app.include_router(create_microsite_router(get_db, get_api_user))
 app.include_router(create_data_router(get_db))
 app.include_router(create_runtime_router(get_db, get_runtime_user, get_api_user))
+
+
+@app.api_route("/favicon.ico", methods=["GET", "HEAD"], include_in_schema=False)
+async def favicon():
+    return FileResponse(BASE_DIR / "static" / "favicon.ico", media_type="image/vnd.microsoft.icon")
 
 
 # ── Public: view shared page ──────────────────────────────────────────────────
